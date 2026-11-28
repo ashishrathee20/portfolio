@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ashish Rathee · Full Stack Developer</title>
+    <meta
+      name="description"
+      content="Ashish Rathee is a Full Stack Developer in Bangalore building secure, well-tested web apps with React, Node.js, Express and MongoDB."
+    />
+    <meta name="author" content="Ashish Rathee" />
+    <meta property="og:title" content="Ashish Rathee · Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="Full Stack Developer building secure, well-tested web apps with React, Node.js, Express and MongoDB."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/projects/paisapilot-dashboard.png" />
+    <meta name="theme-color" content="#0a0a10" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Apply the saved theme before the page paints (dark by default).
+      try {
+        if (localStorage.getItem("theme") === "light") document.documentElement.classList.remove("dark");
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
