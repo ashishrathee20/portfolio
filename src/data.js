@@ -23,9 +23,9 @@ export const about = [
 
 // Measured from the PaisaPilot repository (see its README and CI).
 export const stats = [
-  { value: "48", label: "automated tests" },
-  { value: "84%", label: "backend line coverage" },
-  { value: "25", label: "REST endpoints" },
+  { value: "108", label: "automated tests" },
+  { value: "92%", label: "backend line coverage" },
+  { value: "51", label: "REST endpoints" },
   { value: "32 → 1", label: "dependency vulnerabilities" },
 ];
 
@@ -60,14 +60,15 @@ export const projects = [
       live: "https://paisa-pilot-blond.vercel.app",
     },
     description:
-      "A full-stack MERN app for tracking income, expenses and budgets in ₹, with a Gemini-powered assistant that answers questions about your own spending.",
+      "A full-stack MERN finance platform in ₹: budgets, recurring bills and EMIs, savings goals, net worth, multi-account transfers, analytics with a cash-flow forecast, CSV statement import, and Gemini-powered chat and receipt scanning.",
     points: [
-      "Budgeting engine on MongoDB aggregation pipelines: weekly and monthly limits, daily allowance, threshold alerts and pace projections, with all money computed in integer paise.",
-      "Google Gemini assistant behind a provider abstraction with automatic model fallback; it sees only a minimized summary of the signed-in user's data.",
+      "Idempotent recurring payments (unique rule-occurrence index plus compare-and-set, safe under concurrent runs) and a budgeting engine on MongoDB aggregation pipelines, all in integer paise.",
+      "30/60/90-day cash-flow forecast from scheduled obligations and median weekly spending, with a percentile range and a back-test that reports its own error.",
+      "Gemini behind a provider abstraction with model fallback for a finance assistant and receipt scanning; AI output is validated server-side before anything is saved.",
       "Found and fixed a broken object-level authorization flaw; added JWT auth, Zod validation, Helmet, a CORS allowlist and rate limiting.",
-      "48 tests (Vitest, Supertest, in-memory MongoDB) with 84% backend line coverage, run on every push; deployed on Vercel and Render.",
+      "108 tests (Vitest, Supertest, in-memory MongoDB) with 92% backend line coverage, run on every push; Dockerised and deployed on Vercel and Render.",
     ],
-    tech: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS", "Gemini API", "Vitest", "GitHub Actions"],
+    tech: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS", "Gemini API", "Vitest", "Docker", "GitHub Actions"],
   },
   {
     name: "Multithreaded HTTP Server",
@@ -85,7 +86,7 @@ export const skills = [
   { group: "Frontend & Mobile", items: ["React.js", "Tailwind CSS", "HTML", "CSS", "Recharts", "Flutter", "Firebase"] },
   { group: "Databases", items: ["MongoDB", "Aggregation pipelines", "Indexing", "Mongoose", "SQL", "Cassandra"] },
   { group: "AI & Testing", items: ["Gemini API", "LLM integration", "Vitest", "Supertest"] },
-  { group: "DevOps & Tools", items: ["Git", "GitHub Actions", "Vercel", "Render", "Postman", "Unix shell"] },
+  { group: "DevOps & Tools", items: ["Git", "Docker", "GitHub Actions", "Vercel", "Render", "Postman", "Unix shell"] },
 ];
 
 export const education = [
