@@ -23,7 +23,7 @@ export const about = [
 
 // Measured from the PaisaPilot repository (see its README and CI).
 export const stats = [
-  { value: "108", label: "automated tests" },
+  { value: "109", label: "automated tests" },
   { value: "92%", label: "backend line coverage" },
   { value: "51", label: "REST endpoints" },
   { value: "32 → 1", label: "dependency vulnerabilities" },
@@ -54,19 +54,20 @@ export const projects = [
     featured: true,
     logo: "/logos/paisapilot.svg",
     image: "/projects/paisapilot-dashboard.png",
-    imageAlt: "PaisaPilot dashboard showing balance, income, expenses, savings rate and recent transactions in rupees",
+    imageAlt: "PaisaPilot dashboard with navy sidebar, balance, income, expense and savings-rate cards with trends, cash-flow chart and spending by category in rupees",
     links: {
       github: "https://github.com/ashishrathee20/PaisaPilot",
       live: "https://paisa-pilot-blond.vercel.app",
     },
     description:
-      "A full-stack MERN finance platform in ₹: budgets, recurring bills and EMIs, savings goals, net worth, multi-account transfers, analytics with a cash-flow forecast, CSV statement import, and Gemini-powered chat and receipt scanning.",
+      "A full-stack MERN finance platform in ₹: budgets, recurring bills and EMIs, savings goals, net worth, multi-account transfers, analytics with a cash-flow forecast, CSV statement import, and Gemini-powered chat and receipt scanning, in a fully redesigned, responsive interface with light and dark themes.",
     points: [
       "Idempotent recurring payments (unique rule-occurrence index plus compare-and-set, safe under concurrent runs) and a budgeting engine on MongoDB aggregation pipelines, all in integer paise.",
       "30/60/90-day cash-flow forecast from scheduled obligations and median weekly spending, with a percentile range and a back-test that reports its own error.",
       "Gemini behind a provider abstraction with model fallback for a finance assistant and receipt scanning; AI output is validated server-side before anything is saved.",
+      "Redesigned the React frontend around a token-based design system and accessible components (native dialogs, keyboard menus), with URL-synced transaction filters, bulk actions, CSV/Excel export, route-level code splitting (main bundle −24%) and layouts verified from 320px to 1440px.",
       "Found and fixed a broken object-level authorization flaw; added JWT auth, Zod validation, Helmet, a CORS allowlist and rate limiting.",
-      "108 tests (Vitest, Supertest, in-memory MongoDB) with 92% backend line coverage, run on every push; Dockerised and deployed on Vercel and Render.",
+      "109 tests (Vitest, Supertest, in-memory MongoDB) with 92% backend line coverage, run on every push; Dockerised and deployed on Vercel and Render.",
     ],
     tech: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS", "Gemini API", "Vitest", "Docker", "GitHub Actions"],
   },
