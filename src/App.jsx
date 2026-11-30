@@ -285,26 +285,105 @@ function Experience() {
   );
 }
 
+// Horizontal bars on one shared axis: this project in the accent, comparisons in gray.
+// Names and values are always visible as text; hover or focus adds the detail, and a
+// table carries the same data for screen readers.
+function BenchmarkChart({ data }) {
+  const max = Math.max(...data.groups.flatMap((g) => g.bars.map((b) => b.value)));
+  return (
+    <figure className="border-b border-line bg-surface px-6 py-6 sm:px-8">
+      <figcaption className="text-sm font-medium">{data.title}</figcaption>
+      <div className="mt-5 grid gap-6 sm:grid-cols-2">
+        {data.groups.map((g) => (
+          <div key={g.title}>
+            <p className="text-xs text-muted">{g.title}</p>
+            <div className="mt-3 space-y-3">
+              {g.bars.map((b) => (
+                <div
+                  key={b.label}
+                  tabIndex={0}
+                  aria-label={`${b.label}: ${b.value} thousand requests per second, ${b.note}`}
+                  className="group relative rounded-md outline-offset-4"
+                >
+                  <div className="flex items-baseline justify-between gap-3 text-xs">
+                    <span className={b.highlight ? "font-medium text-fg" : "text-muted"}>{b.label}</span>
+                    <span className="tabular-nums text-fg">
+                      {b.value}k <span className="text-muted">· {b.note}</span>
+                    </span>
+                  </div>
+                  <div className="mt-1.5 h-3">
+                    <div
+                      className="h-3 rounded-r-[4px]"
+                      style={{
+                        width: `${(b.value / max) * 100}%`,
+                        background: b.highlight ? "var(--accent)" : "var(--chart-muted)",
+                      }}
+                    />
+                  </div>
+                  <span
+                    role="tooltip"
+                    className="pointer-events-none absolute -top-8 right-0 z-10 hidden whitespace-nowrap rounded-md border border-line bg-surface px-2 py-1 text-xs text-fg shadow-sm group-hover:block group-focus-visible:block"
+                  >
+                    {b.value.toLocaleString("en-US")},000 requests/s · {b.note} · {b.detail}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <p className="mt-5 text-xs leading-relaxed text-muted">{data.caption}</p>
+      <table className="sr-only">
+        <caption>{data.title}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Scenario</th>
+            <th scope="col">Server</th>
+            <th scope="col">Thousand requests per second</th>
+            <th scope="col">Latency</th>
+          </tr>
+        </thead>
+        <tbody>
+          {data.groups.flatMap((g) =>
+            g.bars.map((b) => (
+              <tr key={g.title + b.label}>
+                <td>{g.title}</td>
+                <td>{b.label}</td>
+                <td>{b.value}</td>
+                <td>{b.note}</td>
+              </tr>
+            )),
+          )}
+        </tbody>
+      </table>
+    </figure>
+  );
+}
+
 function FeaturedProject({ p }) {
   return (
     <article className="card overflow-hidden">
-      <a
-        href={p.links.live}
-        target="_blank"
-        rel="noreferrer"
-        className="group block overflow-hidden border-b border-line bg-surface"
-      >
-        <img
-          src={p.image}
-          alt={p.imageAlt}
-          loading="lazy"
-          className="aspect-[16/9] w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]"
-        />
-      </a>
+      {p.image ? (
+        <a
+          href={p.links.live ?? p.links.github}
+          target="_blank"
+          rel="noreferrer"
+          className="group block overflow-hidden border-b border-line bg-surface"
+        >
+          <img
+            src={p.image}
+            alt={p.imageAlt}
+            loading="lazy"
+            className="aspect-[16/9] w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]"
+          />
+        </a>
+      ) : (
+        p.benchmarks && <BenchmarkChart data={p.benchmarks} />
+      )}
       <div className="p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-center gap-3">
-            <img src={p.logo} alt="" className="size-10 rounded-xl" />
+            {p.logo && <img src={p.logo} alt="" className="size-10 rounded-xl" />}
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-xl font-semibold">{p.name}</h3>
@@ -322,14 +401,16 @@ function FeaturedProject({ p }) {
             >
               <GitHubIcon className="size-4" /> Code
             </a>
-            <a
-              href={p.links.live}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white transition hover:brightness-110"
-            >
-              Live demo <ArrowUpRight className="size-4" />
-            </a>
+            {(p.links.live || p.links.benchmarks) && (
+              <a
+                href={p.links.live ?? p.links.benchmarks}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white transition hover:brightness-110"
+              >
+                {p.links.live ? "Live demo" : "Benchmarks"} <ArrowUpRight className="size-4" />
+              </a>
+            )}
           </div>
         </div>
 
@@ -347,9 +428,7 @@ function FeaturedProject({ p }) {
             <Tag key={t}>{t}</Tag>
           ))}
         </div>
-        <p className="mt-4 text-xs text-muted">
-          The live demo runs on a free server that sleeps when idle, so the first load can take up to a minute.
-        </p>
+        {p.note && <p className="mt-4 text-xs text-muted">{p.note}</p>}
       </div>
     </article>
   );

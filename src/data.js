@@ -10,7 +10,7 @@ export const profile = {
   githubHandle: "ashishrathee20",
   linkedin: "https://in.linkedin.com/in/ashish-rathee-4647943a3",
   resume: "/Ashish_Rathee_Resume.pdf",
-  tags: ["Full Stack Developer", "MERN · AI integration", "Bangalore, India"],
+  tags: ["Full Stack Developer", "MERN · C++ · AI integration", "Bangalore, India"],
   headline: "I build secure, well-tested web apps, from database schema to React UI.",
   intro:
     "Full Stack Developer Intern at Cadencz, shipping features end to end with React, Node.js, Express and MongoDB. I care about the unglamorous parts that make software trustworthy: correct money math, access control, input validation and tests that catch real bugs.",
@@ -18,7 +18,7 @@ export const profile = {
 
 export const about = [
   "I'm a Computer Science graduate from BMS College of Engineering, Bangalore. At Cadencz I work on an AI-powered social media management platform for startup founders, owning features from the MongoDB schema and Express APIs through to the React interface and production release.",
-  "Outside work I build projects that push me past CRUD. PaisaPilot, my personal finance tracker, taught me integer-paise arithmetic, MongoDB aggregation, broken-object-level-authorization fixes and testing with an in-memory database. I'm currently pursuing IIT Roorkee's certification program in Data Science and AI, and building a multithreaded HTTP server in C++ to go deeper on systems.",
+  "Outside work I build projects that push me past CRUD. PaisaPilot, my personal finance tracker, taught me integer-paise arithmetic, MongoDB aggregation, broken-object-level-authorization fixes and testing with an in-memory database. To go deeper on systems, I built a multithreaded HTTP/HTTPS server in C++20 from raw sockets, benchmarked it against nginx and tested it under sanitizers on Linux and Windows. I'm currently pursuing IIT Roorkee's certification program in Data Science and AI.",
 ];
 
 // Measured from the PaisaPilot repository (see its README and CI).
@@ -70,24 +70,64 @@ export const projects = [
       "109 tests (Vitest, Supertest, in-memory MongoDB) with 92% backend line coverage, run on every push; Dockerised and deployed on Vercel and Render.",
     ],
     tech: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS", "Gemini API", "Vitest", "Docker", "GitHub Actions"],
-  },
-  {
-    name: "Multithreaded HTTP Server",
-    tagline: "C++ · sockets · thread pool",
-    status: "In progress",
-    description:
-      "An HTTP/1.1 server written from raw TCP sockets: a fixed-size thread pool, an incremental request parser that handles partial reads and malformed input, static file serving with path-traversal protection, and keep-alive with timeouts. Benchmarks with wrk will be published when it's done.",
-    tech: ["C++17", "POSIX sockets", "Threads", "CMake", "GoogleTest"],
+    note: "The live demo runs on a free server that sleeps when idle, so the first load can take up to a minute.",
   },
 ];
 
+// Measured in the server's repository: docs/BENCHMARKS.md, raw output in benchmarks/results/.
+const httpServer = {
+  name: "HTTPS Multithreaded Server",
+  tagline: "HTTP/1.1 + TLS server and library in C++20",
+  featured: true,
+  links: {
+    github: "https://github.com/ashishrathee20/HTTPS-Multi-threaded-server-cpp",
+    benchmarks: "https://github.com/ashishrathee20/HTTPS-Multi-threaded-server-cpp/blob/main/docs/BENCHMARKS.md",
+  },
+  benchmarks: {
+    title: "Throughput, thousands of requests per second (higher is better)",
+    groups: [
+      {
+        title: "Small responses · 256 connections · 8 threads",
+        bars: [
+          { label: "This server (event loop)", value: 535, note: "p99 1.2 ms", detail: "median of 3 runs", highlight: true },
+          { label: "nginx 1.28", value: 518, note: "p99 1.1 ms", detail: "same machine and limits" },
+        ],
+      },
+      {
+        title: "1,024 connections · 8 threads",
+        bars: [
+          { label: "This server (event loop)", value: 494, note: "p99 5.1 ms", detail: "median of 3 runs", highlight: true },
+          { label: "Thread-per-connection", value: 269, note: "p99 349 ms", detail: "same parser and handlers" },
+        ],
+      },
+    ],
+    caption:
+      "Median of 3 runs with wrk over loopback on a Ryzen 7 5800H laptop (WSL2), server pinned to 4 cores. Method, limitations and raw data are in BENCHMARKS.md.",
+  },
+  description:
+    "An HTTP/1.1 and HTTPS server and library written from the socket layer up: event-loop I/O on epoll (Linux) and WSAPoll (Windows) with an optional worker pool, TLS through OpenSSL, routing, middleware, static files and Prometheus metrics. It ships as a configurable binary, a Docker image and a Debian package.",
+  points: [
+    "535k requests/s for small responses, on par with nginx 1.28 on the same machine; at 1,024 connections it holds 494k req/s with a 5 ms p99, where a thread-per-connection design sharing the same parser manages 269k at 349 ms.",
+    "Profiled with callgrind and removed three hot spots (zero-filled buffers, per-request date formatting): 3.2–3.7× fewer instructions per request and 23–52% more throughput.",
+    "A strict incremental HTTP parser that rejects request-smuggling ambiguities, fuzzed with libFuzzer; static files behind a three-layer path-traversal guard.",
+    "TLS on OpenSSL memory BIOs inside the event loop: TLS 1.2+, AEAD ciphers, and an absolute handshake timeout against slow clients.",
+    "Every resource is bounded (connections, buffers, queues, timeouts), so overload answers 503, 429 or 408 instead of exhausting memory.",
+    "413 tests under AddressSanitizer, ThreadSanitizer and Valgrind with 92.9% line coverage; CI on Linux and Windows (GCC, Clang, MSVC).",
+  ],
+  tech: ["C++20", "epoll / WSAPoll", "OpenSSL", "CMake", "GoogleTest", "libFuzzer", "Docker", "GitHub Actions"],
+};
+
+// Same order as the resume: the C++ server first.
+projects.unshift(httpServer);
+
 export const skills = [
-  { group: "Languages", items: ["JavaScript (ES6+)", "C++", "Python", "Java", "C", "SQL", "Dart"] },
+  { group: "Languages", items: ["JavaScript (ES6+)", "C++20", "Python", "Java", "C", "SQL", "Dart"] },
   { group: "Backend", items: ["Node.js", "Express.js", "RESTful APIs", "JWT auth", "Zod", "Helmet · CORS · rate limiting"] },
+  { group: "Systems", items: ["Multithreading", "epoll", "TCP sockets", "OpenSSL / TLS", "CMake", "GoogleTest", "ASan / TSan", "Valgrind", "libFuzzer"] },
   { group: "Frontend & Mobile", items: ["React.js", "Tailwind CSS", "HTML", "CSS", "Recharts", "Flutter", "Firebase"] },
   { group: "Databases", items: ["MongoDB", "Aggregation pipelines", "Indexing", "Mongoose", "SQL", "Cassandra"] },
   { group: "AI & Testing", items: ["Gemini API", "LLM integration", "Vitest", "Supertest"] },
-  { group: "DevOps & Tools", items: ["Git", "Docker", "GitHub Actions", "Vercel", "Render", "Postman", "Unix shell"] },
+  { group: "DevOps & Tools", items: ["Git", "Docker", "GitHub Actions", "Vercel", "Render", "Postman", "Linux", "Unix shell"] },
 ];
 
 export const education = [

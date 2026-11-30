@@ -24,6 +24,7 @@
   --accent: #4f46e5;
   --glow: rgba(99, 102, 241, 0.16);
   --grid: rgba(17, 24, 39, 0.05);
+  --chart-muted: #868d98; /* de-emphasis gray for chart comparisons (3:1 on white) */
   color-scheme: light;
 }
 
@@ -36,6 +37,7 @@
   --accent: #7c74ff;
   --glow: rgba(124, 116, 255, 0.22);
   --grid: rgba(255, 255, 255, 0.035);
+  --chart-muted: #6b7280;
   color-scheme: dark;
 }
 
