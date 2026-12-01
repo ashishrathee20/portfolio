@@ -9,7 +9,7 @@ export const profile = {
   github: "https://github.com/ashishrathee20",
   githubHandle: "ashishrathee20",
   linkedin: "https://in.linkedin.com/in/ashish-rathee-4647943a3",
-  resume: "/Ashish_Rathee_Resume.pdf",
+  resume: "/Ashish_Rathee_Resume.pdf?v=2026-12-01",
   tags: ["Full Stack Developer", "MERN · C++ · AI integration", "Bangalore, India"],
   headline: "I build secure, well-tested web apps, from database schema to React UI.",
   intro:
