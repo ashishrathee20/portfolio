@@ -72,6 +72,15 @@ export const projects = [
     tech: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS", "Gemini API", "Vitest", "Docker", "GitHub Actions"],
     note: "The live demo runs on a free server that sleeps when idle, so the first load can take up to a minute.",
   },
+  {
+    name: "AURA",
+    tagline: "Autonomous research and action agent",
+    featured: false,
+    status: "In progress",
+    description:
+      "An AI agent that researches prospects and acts on its findings: a Gemini-driven plan, tool-call and synthesis loop over company data, web scraping, Gmail and n8n workflows, with per-turn budgets, human approval before any outbound action and a recorded trace of every step. I'm building an offline evaluation harness to benchmark the agent, and hardening it against prompt injection and SSRF.",
+    tech: ["TypeScript", "React 19", "Node.js", "Express", "SQLite", "Gemini API", "Firebase", "Zod", "Docker"],
+  },
 ];
 
 // Measured in the server's repository: docs/BENCHMARKS.md, raw output in benchmarks/results/.
